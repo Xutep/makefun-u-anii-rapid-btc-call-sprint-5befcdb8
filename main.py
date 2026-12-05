@@ -52,6 +52,20 @@ def validate(text):
     return text
 
 
+def verify_written(path, expected):
+    """Read the file back and fail unless it is byte-identical to the
+    validated text. A silent write error or a truncated file must never
+    pass as a valid entry."""
+    with open(path, "rb") as handle:
+        written = handle.read()
+    if written != expected.encode("utf-8"):
+        raise ValueError(
+            "wrote %d bytes to %s but expected %d bytes of the validated "
+            "entry" % (len(written), path, len(expected.encode("utf-8")))
+        )
+    return written
+
+
 def main():
     text = validate(CALL)
     output_path = os.environ.get("ENTRY_OUTPUT_PATH", OUTPUT_PATH)
@@ -60,6 +74,7 @@ def main():
         os.makedirs(directory, exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+    verify_written(output_path, text)
     print("wrote %d characters to %s" % (len(text), output_path))
     return 0
 

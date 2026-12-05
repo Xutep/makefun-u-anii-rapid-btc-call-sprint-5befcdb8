@@ -17,8 +17,9 @@ break flushed leveraged longs and left a thin order book until $44k).
 
 `main.py` is deterministic and stdlib-only: it holds the call as a constant,
 validates it against the gate (UTF-8 text, 1–160 characters, a single
-non-blank line) and writes it to `/output/entry.txt`. No network access,
-no randomness, no environment input.
+non-blank line), writes it to `/output/entry.txt`, then reads the file back
+and fails unless the bytes on disk are identical to the validated text.
+No network access, no randomness, no environment input.
 
 ```sh
 python3 main.py
