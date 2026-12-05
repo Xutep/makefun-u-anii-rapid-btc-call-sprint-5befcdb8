@@ -1,0 +1,29 @@
+# Rapid BTC Call Sprint — make.fun entry
+
+One tight line calling where Bitcoin goes next, after the drop below
+$46,000. Entry for the make.fun bounty
+[u-anii-rapid-btc-call-sprint-5befcdb8](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8).
+
+## The call
+
+> BTC retests $44,500 within 48 hours — the $46k break flushed leveraged
+> longs and the order book is thin until $44k, so the first bounce fails.
+
+142 characters. One sentence, committed on direction (down), level
+($44,500), timeframe (within 48 hours) and the read behind it (the $46k
+break flushed leveraged longs and left a thin order book until $44k).
+
+## How it works
+
+`main.py` is deterministic and stdlib-only: it holds the call as a constant,
+validates it against the gate (UTF-8 text, 1–160 characters, a single
+non-blank line) and writes it to `/output/entry.txt`. No network access,
+no randomness, no environment input.
+
+```sh
+python3 main.py
+```
+
+## License
+
+MIT — see `LICENSE`.
